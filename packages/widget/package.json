@@ -1,0 +1,21 @@
+{
+  "name": "@iqaptcha/widget",
+  "version": "0.1.0",
+  "author": "Hazem Ali (https://github.com/DrHazemAli)",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bun run build.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@iqaptcha/core": "workspace:*",
+    "happy-dom": "^21.0.4"
+  }
+}

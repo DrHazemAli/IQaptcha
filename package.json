@@ -1,0 +1,51 @@
+{
+  "name": "iqaptcha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, self-hostable cognitive verification: a reCAPTCHA-shaped widget that measures fluid reasoning with short, adaptive, freshly generated puzzles, 2PL IRT scoring and signed tokens.",
+  "license": "MIT",
+  "author": "Hazem Ali (https://github.com/DrHazemAli)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DrHazemAli/IQaptcha.git"
+  },
+  "homepage": "https://github.com/DrHazemAli/IQaptcha#readme",
+  "bugs": {
+    "url": "https://github.com/DrHazemAli/IQaptcha/issues"
+  },
+  "keywords": [
+    "captcha",
+    "iq",
+    "cognitive-verification",
+    "adaptive-testing",
+    "item-response-theory",
+    "web-component",
+    "bun",
+    "hono",
+    "nextjs",
+    "open-source"
+  ],
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "bun run build:widget && bun run build:demo",
+    "build:widget": "bun run --cwd=packages/widget build",
+    "build:demo": "bun run --cwd=apps/demo build",
+    "dev": "bun run build:widget && concurrently -k -n server,demo -c cyan,yellow \"bun run --cwd=apps/server dev\" \"bun run --cwd=apps/demo dev\"",
+    "dev:server": "bun run --cwd=apps/server dev",
+    "dev:demo": "bun run --cwd=apps/demo dev",
+    "start:server": "bun run build:widget && bun run --cwd=apps/server start",
+    "test": "bun run build:widget && bun test",
+    "typecheck": "bun run --cwd=packages/core typecheck && bun run --cwd=packages/widget typecheck && bun run --cwd=apps/server typecheck && bun run --cwd=apps/demo typecheck",
+    "verify": "bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "bun@1.4.2"
+}

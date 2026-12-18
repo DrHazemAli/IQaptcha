@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F3EDE1;
+  --color-cream: #FBF8F2;
+  --color-ink: #171A1F;
+  --color-accent: #E4572E;
+  --color-teal: #177E79;
+  --color-gold: #E9A51B;
+  --color-mint: #86DFD0;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", "Avenir Next", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+  ::selection {
+    background: rgba(228, 87, 46, 0.24);
+  }
+  section[id],
+  div[id] {
+    scroll-margin-top: 86px;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Warm paper field with a faint dot grid and two restrained colour washes. */
+.page-bg {
+  background-color: #f3ede1;
+  background-image:
+    radial-gradient(920px 480px at 88% -6%, rgba(228, 87, 46, 0.11), transparent 62%),
+    radial-gradient(840px 520px at -8% 26%, rgba(23, 126, 121, 0.085), transparent 58%),
+    radial-gradient(rgba(23, 26, 31, 0.1) 1px, transparent 1.2px);
+  background-size: auto, auto, 24px 24px;
+  background-attachment: fixed, fixed, scroll;
+}
+
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(246, 240, 228, 0.26) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.section-shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 2rem;
+  }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  letter-spacing: -0.045em;
+  line-height: 0.93;
+  font-size: clamp(2.85rem, 8.6vw, 4.7rem);
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: clamp(3rem, 5.2vw, 4.35rem);
+  }
+}
+
+.display-h2 {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  letter-spacing: -0.036em;
+  line-height: 1.02;
+  font-size: clamp(2.05rem, 4.4vw, 3.35rem);
+  text-wrap: balance;
+}
+
+.display-h3 {
+  font-family: var(--font-display);
+  font-weight: 570;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.num-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.grain-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 34px 64px -38px rgba(23, 26, 31, 0.42);
+}
+
+.sample-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.code-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 240, 228, 0.25) transparent;
+}
+.code-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(246, 240, 228, 0.22);
+  border-radius: 999px;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.25s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@keyframes iq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: iq-spin 0.85s linear infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Bell-curve SVG typography: presentation attributes set desktop sizes; larger user units keep
+   tick, gate and marker labels legible when the chart scales down to a phone width. */
+.bell-tick { font-size: 11.5px; }
+.bell-gate { font-size: 10.5px; }
+.bell-marker { font-size: 11px; }
+.bell-placeholder { font-size: 13px; font-family: var(--font-sans); }
+@media (max-width: 640px) {
+  .bell-tick { font-size: 16px; }
+  .bell-gate { font-size: 14.5px; }
+  .bell-marker { font-size: 14px; }
+  .bell-placeholder { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .page-bg {
+    background-attachment: scroll;
+  }
+}
